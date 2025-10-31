@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Comment } from '@/types';
 import { Button } from '@/components/ui/Button';
 import { Send, User } from 'lucide-react';
-import { formatDistanceToNow } from 'date-fns';
+import { format } from 'date-fns';
 
 interface CommentSectionProps {
   comments: Comment[];
@@ -42,7 +42,7 @@ export const CommentSection: React.FC<CommentSectionProps> = ({
                   {comment.author}
                 </span>
                 <span className="text-gray-400 text-xs">
-                  {formatDistanceToNow(new Date(comment.timestamp), { addSuffix: true })}
+                  {format(new Date(comment.timestamp))}
                 </span>
               </div>
               <p className="text-gray-300 text-sm">{comment.content}</p>
