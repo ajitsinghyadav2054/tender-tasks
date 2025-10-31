@@ -2,12 +2,31 @@ import { useState } from 'react';
 import { Comment } from '@/types';
 import { Button } from '@/components/ui/Button';
 import { Send, User } from 'lucide-react';
-import { format } from 'date-fns';
 
 interface CommentSectionProps {
   comments: Comment[];
   onAddComment: (content: string) => void;
   taskId: string;
+}
+
+// ✅ Custom date formatting function
+function formatDate(timestamp: string | number | Date): string {
+  const date = new Date(timestamp);
+
+  const day = date.getDate().toString().padStart(2, '0');
+  const month = (date.getMonth() + 1).toString().padStart(2, '0'); // months are 0-indexed
+  const year = date.getFullYear();
+
+  const hours = date.getHours().toString().padStart(2, '0');
+  const minutes = date.getMinutes().toString().padStart(2, '0');
+
+  // Example: 31 Oct 2025, 19:45
+  const monthNames = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+  ];
+
+  return `${day} ${monthNames[date.getMonth()]} ${year}, ${hours}:${minutes}`;
 }
 
 export const CommentSection: React.FC<CommentSectionProps> = ({
@@ -42,14 +61,14 @@ export const CommentSection: React.FC<CommentSectionProps> = ({
                   {comment.author}
                 </span>
                 <span className="text-gray-400 text-xs">
-                  {format(new Date(comment.timestamp))}
+                  {formatDate(comment.timestamp)}
                 </span>
               </div>
               <p className="text-gray-300 text-sm">{comment.content}</p>
             </div>
           </div>
         ))}
-        
+
         {comments.length === 0 && (
           <div className="text-center text-gray-500 py-8">
             No comments yet. Be the first to comment!
